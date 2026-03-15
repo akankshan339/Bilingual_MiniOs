@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hi">
+   <head> 
+    <meta charset="UTF-8"> 
+      <title>🙏 हिंदी ऑपरेटिंग सिस्टम</title> 
+        <link rel="stylesheet" href="style.css"> 
+    </head> 
+    <body> 
+      <header style="animation: fadeDown 1s ease-out;"> 
+        <h1>🙏 आपका स्वागत है हिंदी ऑपरेटिंग सिस्टम में</h1> 
+          <!--<p>उपलब्ध आदेश: सूची, बनाओ, मिटाओ, कैलेंडर, घड़ी, कैलकुलेटर, टेक्स्ट, मीडिया, कैमरा, फ़ाइल, प्रोसेस, मेमोरी</p> -->
+          <h2>उपलब्ध आदेश: सूची, बनाओ, मिटाओ, कैलेंडर, घड़ी, कैलकुलेटर, टेक्स्ट, मीडिया, कैमरा, फ़ाइल, प्रोसेस, मेमोरी</h2>
+      </header>
+      <main>
+    <div class="button-container">
+        <button onclick="runCommand('list')">📂 सूची</button>
+        <button onclick="runCommand('create')">📝 बनाओ</button>
+        <button onclick="runCommand('delete')">🗑️ मिटाओ</button>
+        <button onclick="runCommand('calendar')">📅 कैलेंडर</button>
+        <button onclick="runCommand('clock')">🕒 घड़ी</button>
+        <button onclick="runCommand('calculator')">🧮 कैलकुलेटर</button>
+        <button onclick="runCommand('text')">✍️ टेक्स्ट</button>
+        <button onclick="runCommand('media')">🎵 मीडिया</button>
+        <button onclick="runCommand('camera')">📸 कैमरा</button>
+        <button onclick="runCommand('file')">🗃️ फ़ाइल</button>
+        <button onclick="runCommand('process')">🧠 प्रोसेस</button>
+        <button onclick="runCommand('memory')">💾 मेमोरी</button>
+        <button onclick="runCommand('exit')">🚪 बाहर</button>
+    </div>
+
+    <section id="output">
+        <h2>📤 आउटपुट</h2>
+        <pre id="result">यहाँ आउटपुट दिखाई देगा...</pre>
+    </section>
+</main>
+
+
+
+<script>
+    async function sendCommand(command) {
+        const formData = new FormData();
+        formData.append("command", command);
+        const res = await fetch("/run", {
+            method: "POST",
+            body: formData
+        });
+        const text = await res.text();
+        document.getElementById("output").textContent = text;
+    }
+</script>
+
+<footer>
+    <p>🛠️ Developed for Local Language Users | 2025</p>
+</footer>
+</body>
+</html>

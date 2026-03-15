@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🙏 हिंदी ऑपरेटिंग सिस्टम</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #e0f2f1, #fce4ec);
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #00695c;
+      margin-bottom: 10px;
+    }
+    p {
+      text-align: center;
+      color: #4e342e;
+      font-weight: bold;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 15px;
+      margin-top: 30px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button {
+      background: linear-gradient(120deg, #43a047, #66bb6a);
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      font-size: 17px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s ease-in-out;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(120deg, #2e7d32, #43a047);
+    }
+    #output {
+      margin-top: 40px;
+      background: #ffffff;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      min-height: 250px;
+      white-space: pre-wrap;
+      max-width: 90%;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+  <h1>🙏 आपका स्वागत है हिंदी-ऑपरेटिंग सिस्टम में!</h1>
+  <p>👉 उपलब्ध आदेश: सूची, बनाओ, मिटाओ, कैलेंडर, घड़ी, कैलकुलेटर, टेक्स्ट, मीडिया, कैमरा, फ़ाइल, प्रोसेस, मेमोरी, बाहर</p>
+
+  <div class="grid">
+    <button onclick="runCommand('list')">📂 सूची</button>
+    <button onclick="runCommand('create')">📝 बनाओ</button>
+    <button onclick="runCommand('delete')">🗑️ मिटाओ</button>
+    <button onclick="runCommand('calendar')">📅 कैलेंडर</button>
+    <button onclick="runCommand('clock')">🕒 घड़ी</button>
+    <button onclick="runCommand('calculator')">🧮 कैलकुलेटर</button>
+    <button onclick="runCommand('text')">✍️ टेक्स्ट</button>
+    <button onclick="runCommand('media')">🎵 मीडिया</button>
+    <button onclick="runCommand('camera')">📸 कैमरा</button>
+    <button onclick="runCommand('file')">🗃️ फ़ाइल</button>
+    <button onclick="runCommand('process')">🧠 प्रोसेस</button>
+    <button onclick="runCommand('memory')">💾 मेमोरी</button>
+    <button onclick="runCommand('exit')">🚪 बाहर</button>
+  </div>
+
+  <div id="output">🔽 यहाँ आउटपुट दिखेगा</div>
+
+  <script>
+    async function runCommand(cmd) {
+      const response = await fetch(`/run/${cmd}`);
+      const result = await response.text();
+      document.getElementById('output').textContent = result;
+    }
+  </script>
+</body>
+</html>
